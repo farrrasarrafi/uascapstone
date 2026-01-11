@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Promo;
 use App\Models\ProductBanner;
 use App\Models\TestimonialSource;
+use App\Models\Offering;
+
 
 class HomeController extends Controller
 {
@@ -26,7 +28,13 @@ class HomeController extends Controller
             ->orderBy('sort_order')
             ->with(['items' => fn($q) => $q->where('is_active', true)->orderBy('sort_order')])
             ->get();
+        $offerings = Offering::query()
+            ->where('is_active', true)
+            ->orderBy('sort_order')
+            ->take(2)
+            ->get();
 
-        return view('public.home', compact('promos', 'productBanners', 'testimonialSources'));
+
+        return view('public.home', compact('promos', 'productBanners', 'testimonialSources', 'offerings'));
     }
 }

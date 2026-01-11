@@ -11,7 +11,7 @@
         </div>
 
         <!-- Stats Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
             <!-- Promos Card -->
             <div class="bg-white rounded-xl shadow p-6 border border-gray-100 hover:shadow-lg transition">
                 <div class="flex items-start justify-between mb-4">
@@ -62,6 +62,23 @@
                 <p class="text-3xl font-bold text-gray-900">{{ $testimonialCount ?? 0 }}</p>
                 <p class="text-xs text-gray-500 mt-2">Sumber testimoni tersimpan</p>
             </div>
+
+            <!-- Offerings Card -->
+            <div class="bg-white rounded-xl shadow p-6 border border-gray-100 hover:shadow-lg transition">
+                <div class="flex items-start justify-between mb-4">
+                    <div class="p-3 bg-orange-100 rounded-lg">
+                        <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8c-1.657 0-3 1.343-3 3v6h6v-6c0-1.657-1.343-3-3-3zM7 20h10M8 8V6a4 4 0 118 0v2" />
+                        </svg>
+                    </div>
+                    <a href="{{ route('admin.offerings.index') }}"
+                        class="text-orange-600 hover:text-orange-700 font-semibold text-sm">Kelola →</a>
+                </div>
+                <h3 class="text-gray-600 font-medium text-sm mb-1">Offering</h3>
+                <p class="text-3xl font-bold text-gray-900">{{ $offeringCount ?? 0 }}</p>
+                <p class="text-xs text-gray-500 mt-2">Offering aktif ditampilkan</p>
+            </div>
         </div>
 
         <!-- Quick Start Section -->
@@ -108,6 +125,19 @@
                     </div>
                 </a>
 
+                <a href="{{ route('admin.offerings.create') }}"
+                    class="flex items-center gap-4 p-4 border border-gray-200 rounded-lg hover:bg-orange-50 hover:border-orange-300 transition">
+                    <div class="p-3 bg-orange-100 rounded-lg">
+                        <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-gray-900">Tambah Offering Baru</h3>
+                        <p class="text-sm text-gray-500">Tambahkan offering yang ditampilkan</p>
+                    </div>
+                </a>
+
                 <a href="/" target="_blank"
                     class="flex items-center gap-4 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 hover:border-gray-300 transition">
                     <div class="p-3 bg-gray-100 rounded-lg">
@@ -125,8 +155,8 @@
         </div>
 
         <!-- Recent Items Section -->
-        @if ($recentPromos->count() || $recentProducts->count() || $recentTestimonials->count())
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        @if ($recentPromos->count() || $recentProducts->count() || $recentTestimonials->count() || $recentOfferings->count())
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
                 <!-- Recent Promos -->
                 @if ($recentPromos->count())
                     <div class="bg-white rounded-xl shadow border border-gray-100 p-6">
@@ -239,6 +269,44 @@
                         </div>
                     </div>
                 @endif
+
+                <!-- Recent Offerings -->
+                @if ($recentOfferings->count())
+                    <div class="bg-white rounded-xl shadow border border-gray-100 p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-bold text-gray-900">Offering Terbaru</h3>
+                            <a href="{{ route('admin.offerings.index') }}"
+                                class="text-sm text-orange-600 hover:text-orange-700">Lihat semua →</a>
+                        </div>
+
+                        <div class="space-y-3">
+                            @foreach ($recentOfferings as $offering)
+                                <div class="flex items-center gap-3 pb-3 border-b border-gray-100 last:border-0">
+                                    <div
+                                        class="w-10 h-10 rounded-lg bg-orange-50 text-orange-700 flex items-center justify-center flex-shrink-0 font-semibold text-sm">
+                                        {{ strtoupper(substr(($offering->title ?? $offering->name ?? 'O'), 0, 1)) }}
+                                    </div>
+
+                                    <div class="flex-1 min-w-0">
+                                        <p class="font-medium text-gray-800 truncate text-sm">
+                                            {{-- GANTI FIELD INI kalau offering kamu bukan title/name --}}
+                                            {{ $offering->title ?? $offering->name ?? 'Offering' }}
+                                        </p>
+                                        <p class="text-xs text-gray-500">{{ $offering->created_at->format('d M Y') }}</p>
+                                    </div>
+
+                                    <a href="{{ route('admin.offerings.edit', $offering) }}"
+                                        class="text-orange-600 hover:text-orange-700 flex-shrink-0">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             </div>
         @endif
 
@@ -257,5 +325,4 @@
             </div>
         </div>
     </div>
-
 @endsection

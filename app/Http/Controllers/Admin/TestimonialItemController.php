@@ -29,9 +29,9 @@ class TestimonialItemController extends Controller
     public function store(Request $request, TestimonialSource $testimonialSource)
     {
         $data = $request->validate([
-            'image'      => 'required|image|max:2048',
+            'image'      => 'required|image|max:10240',
             'sort_order' => 'nullable|integer|min:0',
-            'is_active'  => 'nullable|boolean',
+            'is_active'  => 'nullable',
         ]);
 
         $data['testimonial_source_id'] = $testimonialSource->id;
@@ -61,7 +61,7 @@ class TestimonialItemController extends Controller
         abort_if($testimonialItem->testimonial_source_id !== $testimonialSource->id, 404);
 
         $data = $request->validate([
-            'image'      => 'nullable|image|max:2048',
+            'image'      => 'nullable|image|max:10240',
             'sort_order' => 'nullable|integer|min:0',
             'is_active'  => 'nullable',
         ]);

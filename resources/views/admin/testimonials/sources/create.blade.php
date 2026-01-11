@@ -1,45 +1,85 @@
 @extends('admin.layouts.app')
 
+@section('title', 'Tambah Sumber Testimoni')
+
 @section('content')
-<div class="card">
-    <div class="card-header">
-        <h3 class="card-title">Tambah Source</h3>
-        <a href="{{ route('admin.testimonial-sources.index') }}" class="btn btn-secondary float-right">Kembali</a>
+    <div class="space-y-6">
+        <!-- Header -->
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900">Tambah Sumber Testimoni</h1>
+            <p class="text-gray-600 mt-1">Buat saluran sumber testimoni baru</p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-white rounded-xl shadow border border-gray-100 p-6 sm:p-8">
+            {{-- Error Display --}}
+            @if ($errors->any())
+                <div class="mb-6 p-4 rounded-lg bg-red-50 border border-red-200">
+                    <h3 class="font-semibold text-red-800 mb-2">Terjadi kesalahan:</h3>
+                    <ul class="space-y-1">
+                        @foreach ($errors->all() as $err)
+                            <li class="text-red-700 text-sm flex items-start gap-2">
+                                <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <span>{{ $err }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form method="POST" action="{{ route('admin.testimonial-sources.store') }}" class="space-y-6">
+                @csrf
+
+                <!-- Nama -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Sumber <span
+                            class="text-red-500">*</span></label>
+                    <input type="text" name="name" placeholder="Contoh: WhatsApp, Instagram, Google Maps"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-400 focus:border-transparent outline-none transition"
+                        value="{{ old('name') }}" required>
+                    <p class="text-xs text-gray-500 mt-1">Nama platform atau saluran testimoni</p>
+                </div>
+
+                <!-- Sort Order -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Urutan Tampilan</label>
+                    <input type="number" name="sort_order"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-400 focus:border-transparent outline-none transition"
+                        value="{{ old('sort_order', 0) }}">
+                    <p class="text-xs text-gray-500 mt-1">Semakin kecil, semakin atas posisinya</p>
+                </div>
+
+                <!-- Status -->
+                <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    <input type="checkbox" name="is_active" id="isActive" class="w-4 h-4 rounded text-red-400" checked>
+                    <label for="isActive" class="font-medium text-gray-700">Aktifkan sumber ini</label>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex gap-3 pt-4 border-t">
+                    <button type="submit"
+                        class="flex-1 px-6 py-3 gradient-accent text-white font-semibold rounded-lg hover:shadow-lg transition">
+                        <span class="flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Simpan Sumber
+                        </span>
+                    </button>
+                    <a href="{{ route('admin.testimonial-sources.index') }}"
+                        class="flex-1 px-6 py-3 bg-gray-100 text-gray-700 font-semibold rounded-lg hover:bg-gray-200 transition text-center flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                        Batal
+                    </a>
+                </div>
+            </form>
+        </div>
     </div>
-
-    <div class="card-body">
-        @if($errors->any())
-            <div class="alert alert-danger">
-                <ul class="mb-0">
-                    @foreach($errors->all() as $err)
-                        <li>{{ $err }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-
-        <form method="POST" action="{{ route('admin.testimonial-sources.store') }}">
-            @csrf
-
-            <div class="form-group">
-                <label>Nama (contoh: WhatsApp / Instagram)</label>
-                <input type="text" name="name" class="form-control" value="{{ old('name') }}" required>
-            </div>
-
-            <div class="form-group">
-                <label>Sort Order</label>
-                <input type="number" name="sort_order" class="form-control" value="{{ old('sort_order', 0) }}">
-            </div>
-
-            <div class="form-check">
-                <input type="checkbox" name="is_active" class="form-check-input" checked>
-                <label class="form-check-label">Aktif</label>
-            </div>
-
-            <button class="btn btn-primary mt-3">
-                <i class="fas fa-save"></i> Simpan
-            </button>
-        </form>
-    </div>
-</div>
 @endsection

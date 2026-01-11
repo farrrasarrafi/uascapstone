@@ -2,43 +2,52 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use App\Models\Promo;
 use App\Models\ProductBanner;
 use App\Models\TestimonialSource;
-use App\Models\TestimonialItem;
+use App\Models\Offering;
 
-class DashboardController
+class DashboardController extends Controller
 {
     public function index()
     {
         $promoCount = Promo::where('is_active', true)->count();
         $productCount = ProductBanner::where('is_active', true)->count();
         $testimonialCount = TestimonialSource::where('is_active', true)->count();
+        $offeringCount = Offering::where('is_active', true)->count();
 
-        // Get recent items for display
+        // Recent items
         $recentPromos = Promo::where('is_active', true)
-            ->orderBy('created_at', 'desc')
-            ->limit(5)
+            ->latest()
+            ->take(5)
             ->get();
 
         $recentProducts = ProductBanner::where('is_active', true)
-            ->orderBy('created_at', 'desc')
-            ->limit(5)
+            ->latest()
+            ->take(5)
             ->get();
 
         $recentTestimonials = TestimonialSource::where('is_active', true)
-            ->withCount('items')
-            ->orderBy('created_at', 'desc')
-            ->limit(5)
+            ->withCount(['items' => fn ($q) => $q->where('is_active', true)])
+            ->latest()
+            ->take(5)
             ->get();
 
-        return view('admin.dashboard', [
-            'promoCount' => $promoCount,
-            'productCount' => $productCount,
-            'testimonialCount' => $testimonialCount,
-            'recentPromos' => $recentPromos,
-            'recentProducts' => $recentProducts,
-            'recentTestimonials' => $recentTestimonials,
-        ]);
+        $recentOfferings = Offering::where('is_active', true)
+            ->latest()
+            ->take(5)
+            ->get();
+
+        return view('admin.dashboard', compact(
+            'promoCount',
+            'productCount',
+            'testimonialCount',
+            'offeringCount',
+            'recentPromos',
+            'recentProducts',
+            'recentTestimonials',
+            'recentOfferings'
+        ));
     }
 }

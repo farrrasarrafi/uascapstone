@@ -64,10 +64,11 @@
                         class="h-10 sm:h-12 lg:h-[75px] w-auto object-contain">
                 </a>
 
-                <nav class="hidden md:flex items-center gap-4 lg:gap-10 ml-2 lg:ml-4 text-gray-600 font-medium text-sm lg:text-base">
+                <nav
+                    class="hidden md:flex items-center gap-4 lg:gap-10 ml-2 lg:ml-4 text-gray-600 font-medium text-sm lg:text-base">
                     <a href="{{ route('home') }}" class="hover:gradient-text transition-smooth">Home</a>
                     <a href="#testimonial" class="hover:gradient-text transition-smooth">Testimoni</a>
-                    <a href="/about" class="hover:gradient-text transition-smooth">Tentang Kami</a>
+                    <a href="/about" class="hover:gradient-text transition-smooth">About US</a>
                 </nav>
 
                 <div class="ml-auto flex items-center gap-1 sm:gap-2 lg:gap-3 text-gray-600">
@@ -92,8 +93,8 @@
                     <button id="mobileMenuBtn"
                         class="md:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg hover:bg-gray-100 transition-smooth"
                         aria-label="Open Menu">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6 text-gray-700" fill="none"
-                            viewBox="0 0 24 24" stroke="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 sm:w-6 sm:h-6 text-gray-700"
+                            fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
@@ -108,10 +109,12 @@
                     <a href="#testimonial"
                         class="px-3 sm:px-4 py-2 sm:py-3 rounded-lg hover:bg-white text-gray-700 font-medium transition-smooth text-sm sm:text-base">Testimoni</a>
                     <a href="/about"
-                        class="px-3 sm:px-4 py-2 sm:py-3 rounded-lg hover:bg-white text-gray-700 font-medium transition-smooth text-sm sm:text-base">Tentang Kami</a>
+                        class="px-3 sm:px-4 py-2 sm:py-3 rounded-lg hover:bg-white text-gray-700 font-medium transition-smooth text-sm sm:text-base">Tentang
+                        Kami</a>
                     <hr class="my-1 sm:my-2">
                     <a href="https://maps.google.com/?q=Valdian+Cake+Semarang" target="_blank"
-                        class="px-3 sm:px-4 py-2 sm:py-3 rounded-lg hover:bg-white text-gray-700 font-medium transition-smooth text-sm sm:text-base">📍 Semarang</a>
+                        class="px-3 sm:px-4 py-2 sm:py-3 rounded-lg hover:bg-white text-gray-700 font-medium transition-smooth text-sm sm:text-base">📍
+                        Semarang</a>
                     <a href="/admin"
                         class="px-3 sm:px-4 py-2 sm:py-3 rounded-lg hover:bg-white text-gray-700 font-medium transition-smooth text-sm sm:text-base">Admin</a>
                 </div>
@@ -292,20 +295,27 @@
                     <img src="{{ asset('storage/' . $banner->image) }}" alt="{{ $banner->name }}"
                         class="w-full h-[220px] sm:h-[360px] lg:h-[500px] object-cover transition-smooth group-hover:scale-110">
 
-                    <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-black/30 to-transparent"></div>
+                    {{-- Overlay smoky versi lebih terang --}}
+                    <div class="absolute inset-0 bg-black/30 backdrop-blur-[1.5px]"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-black/15 to-transparent"></div>
 
-                    <div class="absolute inset-0 flex flex-col items-start justify-center text-left pl-6 sm:pl-12">
+                    {{-- Konten dibuat center --}}
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6 sm:px-12">
                         <h3 class="text-white text-2xl sm:text-4xl lg:text-5xl tracking-[0.15em] font-bold"
                             style="font-family:'Playfair Display', serif;">
                             {{ strtoupper($banner->name) }}
                         </h3>
+
                         <div class="mt-4 sm:mt-6 h-1 w-16 bg-gradient-accent rounded"></div>
+
                         <span
-                            class="mt-3 sm:mt-4 text-white/90 text-xs sm:text-sm tracking-widest uppercase font-semibold">Lihat
-                            Lebih Lanjut →</span>
+                            class="mt-3 sm:mt-4 text-white/90 text-xs sm:text-sm tracking-widest uppercase font-semibold">
+                            Lihat Lebih Lanjut →
+                        </span>
                     </div>
                 </a>
             @endforeach
+
         </div>
     </section>
 
@@ -318,7 +328,7 @@
 
         <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold text-center mb-6 sm:mb-8 gradient-text"
             data-aos="fade-up">
-            Apa Kata Pelanggan Kami
+            What they Said
         </h2>
 
         <p class="text-center text-gray-500 text-base sm:text-lg mb-14 sm:mb-16 max-w-2xl mx-auto" data-aos="fade-up"
@@ -334,13 +344,16 @@
                     <div class="flex items-center mb-4 sm:mb-6">
                         {{-- Icon statis (bisa kamu upgrade pakai field icon nanti) --}}
                         @if (strtolower($source->name) === 'whatsapp')
-                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-accent flex items-center justify-center flex-shrink-0">
-                                <img src="/image/whatsapp-icon.png" alt="WhatsApp" class="w-5 h-5 sm:w-6 sm:h-6 object-contain">
+                            <div
+                                class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-accent flex items-center justify-center flex-shrink-0">
+                                <img src="/image/whatsapp-icon.png" alt="WhatsApp"
+                                    class="w-5 h-5 sm:w-6 sm:h-6 object-contain">
                             </div>
                         @elseif(strtolower($source->name) === 'instagram')
                             <div
                                 class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gradient-to-br from-pink-500 to-purple-500 flex items-center justify-center flex-shrink-0">
-                                <img src="/image/instagram-icon.png" alt="Instagram" class="w-5 h-5 sm:w-6 sm:h-6 object-contain">
+                                <img src="/image/instagram-icon.png" alt="Instagram"
+                                    class="w-5 h-5 sm:w-6 sm:h-6 object-contain">
                             </div>
                         @else
                             <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gray-200 flex-shrink-0"></div>
@@ -350,7 +363,8 @@
                             <h3 class="text-base sm:text-lg font-bold text-gray-800 truncate">
                                 Dari {{ $source->name }}
                             </h3>
-                            <p class="text-xs sm:text-sm text-gray-500 font-medium">{{ $source->items->count() }} testimoni</p>
+                            <p class="text-xs sm:text-sm text-gray-500 font-medium">{{ $source->items->count() }}
+                                testimoni</p>
                         </div>
                     </div>
 
@@ -364,14 +378,16 @@
                         @if ($source->items->count() > 1)
                             <button
                                 class="prev absolute top-1/2 left-1 sm:left-0 -translate-y-1/2 bg-white/95 backdrop-blur border border-gray-200 p-1.5 sm:p-2.5 rounded-full hover:bg-white shadow-soft transition-smooth">
-                                <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M15 19l-7-7 7-7" />
                                 </svg>
                             </button>
                             <button
                                 class="next absolute top-1/2 right-1 sm:right-0 -translate-y-1/2 bg-white/95 backdrop-blur border border-gray-200 p-1.5 sm:p-2.5 rounded-full hover:bg-white shadow-soft transition-smooth">
-                                <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M9 5l7 7-7 7" />
                                 </svg>
@@ -409,9 +425,13 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-6 sm:mb-8">
                 <div class="flex flex-col gap-3 sm:gap-4">
                     <h3 class="font-bold text-base sm:text-lg">Navigasi</h3>
-                    <a href="/about" class="hover:text-white/80 transition-smooth font-medium text-sm sm:text-base">Tentang Kami</a>
-                    <a href="#testimonial" class="hover:text-white/80 transition-smooth font-medium text-sm sm:text-base">Testimoni</a>
-                    <a href="#product-grid" class="hover:text-white/80 transition-smooth font-medium text-sm sm:text-base">Katalog Produk</a>
+                    <a href="/about"
+                        class="hover:text-white/80 transition-smooth font-medium text-sm sm:text-base">Tentang Kami</a>
+                    <a href="#testimonial"
+                        class="hover:text-white/80 transition-smooth font-medium text-sm sm:text-base">Testimoni</a>
+                    <a href="#product-grid"
+                        class="hover:text-white/80 transition-smooth font-medium text-sm sm:text-base">Katalog
+                        Produk</a>
                 </div>
                 <div class="flex flex-col gap-3 sm:gap-4">
                     <h3 class="font-bold text-base sm:text-lg">Hubungi Kami</h3>
@@ -423,11 +443,13 @@
                 <div class="flex flex-col gap-3 sm:gap-4">
                     <h3 class="font-bold text-base sm:text-lg">Lokasi</h3>
                     <a href="https://maps.google.com/?q=Valdian+Cake+Semarang" target="_blank"
-                        class="hover:text-white/80 transition-smooth font-medium text-sm sm:text-base">Semarang, Indonesia</a>
+                        class="hover:text-white/80 transition-smooth font-medium text-sm sm:text-base">Semarang,
+                        Indonesia</a>
                 </div>
             </div>
             <div class="border-t border-white/20 pt-6 sm:pt-8 text-center">
-                <p class="text-white/80 text-xs sm:text-sm">© {{ date('Y') }} <span class="font-bold">Valdian Cake</span>.
+                <p class="text-white/80 text-xs sm:text-sm">© {{ date('Y') }} <span class="font-bold">Valdian
+                        Cake</span>.
                     All rights reserved.</p>
             </div>
         </div>

@@ -80,6 +80,31 @@
                     <span class="font-medium">Offering</span>
                 </a>
             </li>
+            <li class="py-2">
+                <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider px-4">About Us</p>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.about-pages.index') }}"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg transition {{ request()->routeIs('admin.about-pages.*') ? 'gradient-accent text-white' : 'text-gray-700 hover:bg-gray-100' }}">
+                    <span class="font-medium">About Page</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.owners.index') }}"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg transition {{ request()->routeIs('admin.owners.*') ? 'gradient-accent text-white' : 'text-gray-700 hover:bg-gray-100' }}">
+                    <span class="font-medium">Owner</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ route('admin.team-members.index') }}"
+                    class="flex items-center gap-3 px-4 py-3 rounded-lg transition {{ request()->routeIs('admin.team-members.*') ? 'gradient-accent text-white' : 'text-gray-700 hover:bg-gray-100' }}">
+                    <span class="font-medium">Our Team</span>
+                </a>
+            </li>
+
         </ul>
     </nav>
 

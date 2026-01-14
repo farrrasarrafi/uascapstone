@@ -8,8 +8,16 @@ use App\Http\Controllers\Admin\TestimonialSourceController;
 use App\Http\Controllers\Admin\OfferingController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\AboutPageController;
+use App\Http\Controllers\Admin\OwnerController;
+use App\Http\Controllers\Admin\TeamMemberController;
+use App\Http\Controllers\AboutController;
+
+
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/about', [AboutController::class, 'index'])->name('about');
+
 
 Route::get('/dashboard', function () {
     return redirect('/admin');
@@ -28,6 +36,10 @@ Route::middleware(['auth', 'admin'])
         Route::resource('product-banners', ProductBannerController::class)->except(['show']);
         Route::resource('testimonial-sources', TestimonialSourceController::class)->except(['show']);
         Route::resource('offerings', OfferingController::class)->except(['show']);
+        Route::resource('about-pages', AboutPageController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+        Route::resource('owners', OwnerController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+        Route::resource('team-members', TeamMemberController::class)->except(['show']);
+
 
         // Testimonial Items (nested per source)
         Route::prefix('testimonial-sources/{testimonialSource}')

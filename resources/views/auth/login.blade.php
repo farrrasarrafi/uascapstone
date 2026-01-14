@@ -102,16 +102,6 @@
                 </div>
             @endif
 
-            <!-- Register Link -->
-            <div class="mt-6 pt-6 border-t border-gray-200 text-center">
-                <p class="text-gray-600 text-sm">
-                    Belum punya akun?
-                    <a href="{{ route('register') }}"
-                        class="text-orange-600 hover:text-orange-700 font-semibold transition">
-                        Daftar di sini
-                    </a>
-                </p>
-            </div>
 
             <!-- Footer Info -->
             <div class="mt-8 pt-6 border-t border-gray-200 text-center">

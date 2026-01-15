@@ -51,10 +51,16 @@
                 </a>
 
                 <!-- DESKTOP MENU -->
-                <nav class="hidden md:flex items-center gap-8 ml-2 text-gray-600 font-medium">
-                    <a href="{{ route('home') }}" class="hover:text-[#d7a3a0] transition">Home</a>
-                    <a href="{{ route('home') }}#testimonial" class="hover:text-[#d7a3a0] transition">Testimoni</a>
-                    <a href="{{ route('about') }}" class="text-[#d7a3a0] font-semibold">About Us</a>
+                <nav
+                    class="hidden md:flex items-center gap-4 lg:gap-10 ml-2 lg:ml-4 text-gray-600 font-medium text-sm lg:text-base">
+                    <a href="{{ route('home') }}" class="hover:gradient-text transition-smooth">Home</a>
+
+                    <a href="{{ route('catalog') }}" class="hover:gradient-text transition-smooth">
+                        Katalog
+                    </a>
+
+                    <a href="#testimonial" class="hover:gradient-text transition-smooth">Testimoni</a>
+                    <a href="/about" class="hover:gradient-text transition-smooth">About US</a>
                 </nav>
 
                 <div class="ml-auto flex items-center gap-2 sm:gap-3 text-gray-600">
@@ -70,6 +76,15 @@
                                 d="M12 22s8-6.5 8-13a8 8 0 10-16 0c0 6.5 8 13 8 13z" />
                         </svg>
                         <span class="text-sm font-medium">Semarang</span>
+                    </a>
+
+                    <a href="/admin"
+                        class="hidden sm:flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-2 rounded-lg hover:bg-gray-100 transition-smooth font-medium text-xs sm:text-sm">
+                        <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                        </svg>
+                        <span>Admin</span>
                     </a>
 
                     <!-- MOBILE MENU BUTTON -->
@@ -133,8 +148,8 @@
             <div class="absolute inset-0 bg-black/25"></div>
 
             <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4">
-                <h1 class="text-white text-3xl sm:text-5xl font-semibold" style="font-family:'Playfair Display', serif;"
-                    data-aos="fade-up">
+                <h1 class="text-white text-3xl sm:text-5xl font-semibold"
+                    style="font-family:'Playfair Display', serif;" data-aos="fade-up">
                     {{ $heroTitle }}
                 </h1>
                 <p class="mt-3 text-white/90 max-w-2xl text-sm sm:text-base" data-aos="fade-up" data-aos-delay="150">
@@ -217,10 +232,11 @@
                 <div class="bg-white rounded-3xl shadow-lg p-8 text-center" data-aos="fade-up">
                     <div class="w-40 h-40 mx-auto rounded-2xl overflow-hidden bg-gray-100 mb-6">
                         @if ($member->photo)
-                            <img src="{{ asset('storage/' . $member->photo) }}"
-                                class="w-full h-full object-cover" alt="{{ $member->name }}">
+                            <img src="{{ asset('storage/' . $member->photo) }}" class="w-full h-full object-cover"
+                                alt="{{ $member->name }}">
                         @else
-                            <div class="w-full h-full flex items-center justify-center text-gray-400 text-sm">No Photo</div>
+                            <div class="w-full h-full flex items-center justify-center text-gray-400 text-sm">No Photo
+                            </div>
                         @endif
                     </div>
 
@@ -242,7 +258,7 @@
 
                     @if ($member->instagram_url)
                         <a href="{{ $member->instagram_url }}" target="_blank"
-                           class="inline-flex mt-5 items-center justify-center px-4 py-2 rounded-xl bg-[#d7a3a0]/15 text-[#d7a3a0] font-semibold hover:bg-[#d7a3a0]/25 transition text-sm">
+                            class="inline-flex mt-5 items-center justify-center px-4 py-2 rounded-xl bg-[#d7a3a0]/15 text-[#d7a3a0] font-semibold hover:bg-[#d7a3a0]/25 transition text-sm">
                             Instagram
                         </a>
                     @endif
@@ -259,7 +275,7 @@
     <div class="fixed bottom-5 right-5 z-50 flex flex-col items-center">
         <button id="contactToggle"
             class="p-2 bg-white rounded-full shadow-xl hover:scale-110 transition-transform border-2 border-black">
-            <img src="/image/logo-telepon.png" alt="Telepon"
+            <img src="/image/whatsapp-icon.png" alt="Telepon"
                 class="w-14 h-14 sm:w-16 sm:h-16 object-contain rounded-full">
         </button>
 
@@ -285,10 +301,12 @@
                 <a href="{{ route('home') }}#product-grid" class="hover:underline">Katalog Produk</a>
 
                 <div class="flex items-center gap-5 mt-4">
-                    <a href="https://wa.me/6285798209687" target="_blank" class="hover:scale-110 transition-transform">
+                    <a href="https://wa.me/6285798209687" target="_blank"
+                        class="hover:scale-110 transition-transform">
                         <img src="/image/whatsapp-icon.png" alt="WhatsApp" class="w-12 h-12 object-contain">
                     </a>
-                    <a href="https://instagram.com/valdiancake_smg" target="_blank" class="hover:scale-110 transition-transform">
+                    <a href="https://instagram.com/valdiancake_smg" target="_blank"
+                        class="hover:scale-110 transition-transform">
                         <img src="/image/instagram-icon.png" alt="Instagram" class="w-10 h-10 object-contain">
                     </a>
                     <a href="#" target="_blank" class="hover:scale-110 transition-transform">

@@ -67,9 +67,15 @@
                 <nav
                     class="hidden md:flex items-center gap-4 lg:gap-10 ml-2 lg:ml-4 text-gray-600 font-medium text-sm lg:text-base">
                     <a href="{{ route('home') }}" class="hover:gradient-text transition-smooth">Home</a>
+
+                    <a href="{{ route('catalog') }}" class="hover:gradient-text transition-smooth">
+                        Katalog
+                    </a>
+
                     <a href="#testimonial" class="hover:gradient-text transition-smooth">Testimoni</a>
                     <a href="/about" class="hover:gradient-text transition-smooth">About US</a>
                 </nav>
+
 
                 <div class="ml-auto flex items-center gap-1 sm:gap-2 lg:gap-3 text-gray-600">
                     <a href="https://maps.google.com/?q=Valdian+Cake+Semarang" target="_blank"
@@ -134,12 +140,13 @@
                             <a href="{{ $promo->link }}" target="_blank" rel="noopener"
                                 class="w-full flex-shrink-0 block">
                                 <img src="{{ asset('storage/' . $promo->image) }}"
-                                    class="w-full object-cover h-[360px] lg:h-[520px] group-hover:scale-105 transition-smooth"
+                                    class="w-full flex-shrink-0 h-[360px] lg:h-[520px] object-contain bg-white transition-smooth"
                                     alt="{{ $promo->title ?? 'Hero Promo' }}" />
+
                             </a>
                         @else
                             <img src="{{ asset('storage/' . $promo->image) }}"
-                                class="w-full flex-shrink-0 object-cover h-[360px] lg:h-[520px] group-hover:scale-105 transition-smooth"
+                                class="w-full flex-shrink-0 h-[360px] lg:h-[520px] object-contain bg-white transition-smooth"
                                 alt="{{ $promo->title ?? 'Hero Promo' }}" />
                         @endif
                     @endforeach
@@ -210,12 +217,13 @@
                         @if ($promo->link)
                             <a href="{{ $promo->link }}" target="_blank" rel="noopener">
                                 <img src="{{ asset('storage/' . $promo->image) }}"
-                                    class="w-full h-[180px] sm:h-[220px] lg:h-[240px] object-cover group-hover:scale-110 transition-smooth"
+                                    class="w-full h-[180px] sm:h-[220px] lg:h-[240px] object-contain bg-white p-2 transition-smooth"
                                     alt="{{ $promo->title ?? 'Promo' }}">
+
                             </a>
                         @else
                             <img src="{{ asset('storage/' . $promo->image) }}"
-                                class="w-full h-[180px] sm:h-[220px] lg:h-[240px] object-cover group-hover:scale-110 transition-smooth"
+                                class="w-full h-[180px] sm:h-[220px] lg:h-[240px] object-contain bg-white p-2 transition-smooth"
                                 alt="{{ $promo->title ?? 'Promo' }}">
                         @endif
                     </div>
@@ -288,7 +296,7 @@
 
         <div class="flex flex-col gap-10 sm:gap-16">
             @foreach ($productBanners as $banner)
-                <a href="{{ $banner->link ?? '#' }}" target="_blank"
+                <a href="{{ route('catalog') }}"
                     class="group relative overflow-hidden rounded-3xl shadow-soft bg-white hover:shadow-xl transition-smooth"
                     data-aos="fade-up">
 
@@ -310,11 +318,23 @@
 
                         <span
                             class="mt-3 sm:mt-4 text-white/90 text-xs sm:text-sm tracking-widest uppercase font-semibold">
-                            Lihat Lebih Lanjut →
+                            Lihat Katalog →
                         </span>
                     </div>
                 </a>
             @endforeach
+
+            <!-- See More Button -->
+            <div class="flex justify-center py-8 sm:py-12">
+                <a href="{{ route('catalog') }}"
+                    class="inline-flex items-center gap-2 px-8 sm:px-10 py-3 sm:py-4 gradient-accent text-white font-semibold rounded-lg hover:shadow-lg transition-smooth">
+                    <span>Lihat Katalog Lengkap</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
 
         </div>
     </section>

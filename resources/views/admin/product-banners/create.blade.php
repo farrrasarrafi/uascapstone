@@ -1,56 +1,193 @@
 @extends('admin.layouts.app')
 
+@section('title', 'Tambah Produk')
+
 @section('content')
-<div class="card">
-    <div class="card-header">
-        <h3 class="card-title">Tambah Product Banner</h3>
-        <a href="{{ route('admin.product-banners.index') }}" class="btn btn-secondary float-right">Kembali</a>
+    <div class="space-y-6">
+        <!-- Header -->
+        <div class="flex items-start justify-between gap-4">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Tambah Produk Baru</h1>
+                <p class="text-gray-600 mt-1">Tambahkan kategori/produk untuk ditampilkan di katalog</p>
+            </div>
+
+            <a href="{{ route('admin.product-banners.index') }}"
+                class="px-4 py-2 rounded-lg bg-gray-100 text-gray-700 font-semibold hover:bg-gray-200 transition inline-flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Kembali
+            </a>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-white rounded-xl shadow border border-gray-100 p-6 sm:p-8">
+            {{-- Error Display --}}
+            @if ($errors->any())
+                <div class="mb-6 p-4 rounded-lg bg-red-50 border border-red-200">
+                    <h3 class="font-semibold text-red-800 mb-2">Terjadi kesalahan:</h3>
+                    <ul class="space-y-1">
+                        @foreach ($errors->all() as $err)
+                            <li class="text-red-700 text-sm flex items-start gap-2">
+                                <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z"
+                                        clip-rule="evenodd" />
+                                </svg>
+                                <span>{{ $err }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
+            <form method="POST" action="{{ route('admin.product-banners.store') }}" enctype="multipart/form-data"
+                class="space-y-6">
+                @csrf
+
+                <!-- Nama -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Nama <span class="text-red-500">*</span>
+                        <span class="text-gray-400 font-medium">(misal: BREAD / CAKE / MINI CAKE)</span>
+                    </label>
+                    <input type="text" name="name" placeholder="Contoh: CAKE" required
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-400 focus:border-transparent outline-none transition"
+                        value="{{ old('name') }}">
+                    <p class="text-xs text-gray-500 mt-1">Gunakan nama singkat agar tampil rapi di kartu katalog.</p>
+                </div>
+
+                <!-- Gambar -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Gambar <span class="text-red-500">*</span>
+                    </label>
+
+                    <div class="relative">
+                        <input type="file" name="image" accept="image/*" required class="hidden" id="imageInput">
+
+                        <label for="imageInput" id="dropZone"
+                            class="block p-6 border-2 border-dashed border-gray-300 rounded-lg text-center cursor-pointer hover:border-red-400 hover:bg-red-50 transition">
+                            <svg class="w-12 h-12 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                            </svg>
+                            <p class="text-gray-600 font-medium">Klik atau drag gambar ke sini</p>
+                            <p class="text-xs text-gray-500 mt-1">JPG, PNG, atau WebP (disarankan rasio 4:3)</p>
+                        </label>
+                    </div>
+
+                    <div id="imagePreview"></div>
+                </div>
+
+                <!-- Link -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Link <span class="text-gray-400">(Opsional)</span>
+                    </label>
+                    <input type="url" name="link" placeholder="Contoh: https://wa.me/62xxxx?text=..."
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-400 focus:border-transparent outline-none transition"
+                        value="{{ old('link') }}">
+                    <p class="text-xs text-gray-500 mt-1">Isi link WhatsApp / URL detail produk.</p>
+                </div>
+
+                <!-- Sort Order -->
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Urutan Tampilan</label>
+                    <input type="number" name="sort_order"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-red-400 focus:border-transparent outline-none transition"
+                        value="{{ old('sort_order', 0) }}">
+                    <p class="text-xs text-gray-500 mt-1">Semakin kecil, semakin atas posisinya.</p>
+                </div>
+
+                <!-- Status -->
+                <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-lg border border-gray-200">
+                    {{-- hidden agar saat tidak dicentang tetap mengirim nilai 0 --}}
+                    <input type="hidden" name="is_active" value="0">
+                    <input type="checkbox" name="is_active" id="isActive" value="1"
+                        class="w-4 h-4 rounded text-red-400" {{ old('is_active', true) ? 'checked' : '' }}>
+                    <label for="isActive" class="font-medium text-gray-700">Aktifkan produk ini</label>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex gap-3 pt-4 border-t">
+                    <button type="submit"
+                        class="flex-1 px-6 py-3 gradient-accent text-white font-semibold rounded-lg hover:shadow-lg transition">
+                        <span class="flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Simpan Produk
+                        </span>
+                    </button>
+
+                    <a href="{{ route('admin.product-banners.index') }}"
+                        class="flex-1 px-6 py-3 bg-gray-100 text-gray-700 font-semibold rounded-lg hover:bg-gray-200 transition text-center inline-flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                        Batal
+                    </a>
+                </div>
+            </form>
+        </div>
     </div>
 
-    <div class="card-body">
-        @if($errors->any())
-            <div class="alert alert-danger">
-                <ul class="mb-0">
-                    @foreach($errors->all() as $err)
-                        <li>{{ $err }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+    <script>
+        const imageInput = document.getElementById('imageInput');
+        const imagePreview = document.getElementById('imagePreview');
+        const dropZone = document.getElementById('dropZone');
 
-        <form method="POST" action="{{ route('admin.product-banners.store') }}" enctype="multipart/form-data">
-            @csrf
+        function renderPreview(file) {
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                imagePreview.innerHTML = `
+                    <div class="mt-4">
+                        <img src="${e.target.result}"
+                             class="w-full h-56 object-cover rounded-lg border border-gray-300">
+                        <p class="text-sm text-gray-600 mt-2">✓ Gambar siap diunggah</p>
+                    </div>
+                `;
+            };
+            reader.readAsDataURL(file);
+        }
 
-            <div class="form-group">
-                <label>Nama (misal: BREAD / CAKE / MINI CAKE)</label>
-                <input type="text" name="name" class="form-control" value="{{ old('name') }}" required>
-            </div>
+        imageInput.addEventListener('change', function(e) {
+            renderPreview(e.target.files[0]);
+        });
 
-            <div class="form-group">
-                <label>Gambar</label>
-                <input type="file" name="image" class="form-control" required>
-            </div>
+        // Drag & drop support
+        ;
+        ['dragenter', 'dragover'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.add('border-red-400', 'bg-red-50');
+            });
+        });
 
-            <div class="form-group">
-                <label>Link (WA/URL) (opsional)</label>
-                <input type="text" name="link" class="form-control" value="{{ old('link') }}">
-                <small class="text-muted">Contoh: https://wa.me/62xxxx?text=...</small>
-            </div>
+        ;
+        ['dragleave', 'drop'].forEach(evt => {
+            dropZone.addEventListener(evt, (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                dropZone.classList.remove('border-red-400', 'bg-red-50');
+            });
+        });
 
-            <div class="form-group">
-                <label>Sort Order</label>
-                <input type="number" name="sort_order" class="form-control" value="{{ old('sort_order', 0) }}">
-            </div>
+        dropZone.addEventListener('drop', (e) => {
+            const file = e.dataTransfer.files && e.dataTransfer.files[0];
+            if (!file) return;
 
-            <div class="form-check">
-                <input type="checkbox" name="is_active" class="form-check-input" checked>
-                <label class="form-check-label">Aktif</label>
-            </div>
+            // set file to input (works in modern browsers)
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            imageInput.files = dt.files;
 
-            <button class="btn btn-primary mt-3">
-                <i class="fas fa-save"></i> Simpan
-            </button>
-        </form>
-    </div>
-</div>
+            renderPreview(file);
+        });
+    </script>
 @endsection

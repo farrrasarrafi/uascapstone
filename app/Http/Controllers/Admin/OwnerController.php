@@ -52,7 +52,7 @@ class OwnerController extends Controller
     public function edit($id)
     {
         $owner = Owner::findOrFail($id);
-        return view('admin.owner.edit', compact('owner'));
+        return view('admin.owners.edit', compact('owner'));
     }
 
     public function update(Request $request, $id)

@@ -57,7 +57,7 @@ class ProductBannerController extends Controller
             'image'      => 'nullable|image|max:2048',
             'link'       => 'nullable|string|max:255',
             'sort_order' => 'nullable|integer|min:0',
-            'is_active'  => 'nullable|boolean',
+            'is_active'  => 'nullable',
         ]);
 
         if ($request->hasFile('image')) {

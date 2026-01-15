@@ -41,7 +41,7 @@
                     <a href="{{ route('admin.product-banners.index') }}"
                         class="text-green-600 hover:text-green-700 font-semibold text-sm">Kelola →</a>
                 </div>
-                <h3 class="text-gray-600 font-medium text-sm mb-1">Banner Produk</h3>
+                <h3 class="text-gray-600 font-medium text-sm mb-1">Produk</h3>
                 <p class="text-3xl font-bold text-gray-900">{{ $productCount ?? 0 }}</p>
                 <p class="text-xs text-gray-500 mt-2">Kategori produk ditampilkan</p>
             </div>
@@ -107,7 +107,7 @@
                         </svg>
                     </div>
                     <div>
-                        <h3 class="font-semibold text-gray-900">Tambah Banner Produk</h3>
+                        <h3 class="font-semibold text-gray-900">Tambah Produk</h3>
                         <p class="text-sm text-gray-500">Tampilkan kategori produk baru</p>
                     </div>
                 </a>
@@ -202,7 +202,7 @@
                 @if ($recentProducts->count())
                     <div class="bg-white rounded-xl shadow border border-gray-100 p-6">
                         <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-lg font-bold text-gray-900">Banner Terbaru</h3>
+                            <h3 class="text-lg font-bold text-gray-900">Produk Terbaru</h3>
                             <a href="{{ route('admin.product-banners.index') }}"
                                 class="text-sm text-green-600 hover:text-green-700">Lihat semua →</a>
                         </div>
@@ -284,13 +284,13 @@
                                 <div class="flex items-center gap-3 pb-3 border-b border-gray-100 last:border-0">
                                     <div
                                         class="w-10 h-10 rounded-lg bg-orange-50 text-orange-700 flex items-center justify-center flex-shrink-0 font-semibold text-sm">
-                                        {{ strtoupper(substr(($offering->title ?? $offering->name ?? 'O'), 0, 1)) }}
+                                        {{ strtoupper(substr($offering->title ?? ($offering->name ?? 'O'), 0, 1)) }}
                                     </div>
 
                                     <div class="flex-1 min-w-0">
                                         <p class="font-medium text-gray-800 truncate text-sm">
                                             {{-- GANTI FIELD INI kalau offering kamu bukan title/name --}}
-                                            {{ $offering->title ?? $offering->name ?? 'Offering' }}
+                                            {{ $offering->title ?? ($offering->name ?? 'Offering') }}
                                         </p>
                                         <p class="text-xs text-gray-500">{{ $offering->created_at->format('d M Y') }}</p>
                                     </div>

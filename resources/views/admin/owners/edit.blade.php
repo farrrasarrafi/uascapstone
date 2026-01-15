@@ -66,7 +66,8 @@
             </div>
 
             <div class="flex items-center gap-2">
-                <input type="checkbox" name="is_active" value="1" {{ old('is_active', $owner->is_active) ? 'checked' : '' }}>
+                <input type="checkbox" name="is_active" value="1"
+                    {{ old('is_active', $owner->is_active) ? 'checked' : '' }}>
                 <span class="text-sm text-gray-700">Aktif</span>
             </div>
 

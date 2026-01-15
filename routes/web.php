@@ -12,10 +12,12 @@ use App\Http\Controllers\Admin\AboutPageController;
 use App\Http\Controllers\Admin\OwnerController;
 use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\CatalogController;
 
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog');
 Route::get('/about', [AboutController::class, 'index'])->name('about');
 
 

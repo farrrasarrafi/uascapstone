@@ -21,6 +21,7 @@ class HomeController extends Controller
         $productBanners = ProductBanner::query()
             ->where('is_active', true)
             ->orderBy('sort_order')
+            ->take(2)
             ->get();
 
         $testimonialSources = TestimonialSource::query()

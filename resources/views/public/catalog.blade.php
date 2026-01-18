@@ -104,7 +104,7 @@
                     <a href="{{ route('home') }}" class="hover:gradient-text transition-smooth">Home</a>
                     <a href="{{ route('catalog') }}"
                         class="hover:gradient-text transition-smooth font-semibold gradient-text">Katalog</a>
-                    <a href="#testimonial" class="hover:gradient-text transition-smooth">Testimoni</a>
+                    <a href="{{ route('home') }}#testimonial" class="hover:gradient-text transition-smooth">Testimoni</a>
                     <a href="/about" class="hover:gradient-text transition-smooth">About US</a>
                 </nav>
 
@@ -145,8 +145,11 @@
                             class="px-3 sm:px-4 py-2 sm:py-3 rounded-lg hover:bg-white text-gray-700 font-medium transition-smooth text-sm sm:text-base">Home</a>
                         <a href="{{ route('catalog') }}"
                             class="px-3 sm:px-4 py-2 sm:py-3 rounded-lg hover:bg-white gradient-text font-semibold transition-smooth text-sm sm:text-base">Katalog</a>
-                        <a href="#testimonial"
-                            class="px-3 sm:px-4 py-2 sm:py-3 rounded-lg hover:bg-white text-gray-700 font-medium transition-smooth text-sm sm:text-base">Testimoni</a>
+                        <a href="{{ route('home') }}#testimonial"
+   class="px-3 sm:px-4 py-2 sm:py-3 rounded-lg hover:bg-white text-gray-700 font-medium transition-smooth text-sm sm:text-base">
+   Testimoni
+</a>
+
                         <a href="/about"
                             class="px-3 sm:px-4 py-2 sm:py-3 rounded-lg hover:bg-white text-gray-700 font-medium transition-smooth text-sm sm:text-base">Tentang
                             Kami</a>
@@ -183,9 +186,18 @@
         @if ($products->count())
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
                 @foreach ($products as $product)
-                    <a href="{{ $product->link ?? '#' }}" target="_blank"
-                        class="product-card group block rounded-2xl bg-white shadow-soft overflow-hidden"
-                        data-aos="fade-up">
+    @php
+        $waNumber = '6285798209687';
+
+        $message = "Halo Admin Valdian Cake, saya ingin memesan {$product->name}. Mohon info Untuk harga, ukuran, pilihan rasa, serta estimasi pengerjaan. Terima kasih.";
+
+        $waLink = "https://wa.me/" . $waNumber . "?text=" . urlencode($message);
+    @endphp
+
+    <a href="{{ $waLink }}" target="_blank"
+        class="product-card group block rounded-2xl bg-white shadow-soft overflow-hidden"
+        data-aos="fade-up">
+
 
                         <!-- Image -->
                         <div class="relative w-full aspect-[4/3] bg-gray-100 overflow-hidden">
@@ -225,56 +237,93 @@
         @endif
     </section>
 
+<!-- Floating Contact Button -->
+<div class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end">
+    <button id="contactToggle"
+        class="group p-3 sm:p-4 bg-gradient-accent rounded-full shadow-xl hover:scale-110 transition-smooth border border-white/20 backdrop-blur-sm">
+        <img src="/image/whatsapp-icon.png" alt="Telepon"
+            class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 object-contain group-hover:scale-110 transition-smooth">
+    </button>
+
+    <div id="contactMenu" class="flex flex-col items-center mt-3 sm:mt-4 space-y-2 sm:space-y-3 hidden">
+        <a href="https://wa.me/6285798209687" target="_blank" title="Chat WhatsApp"
+            class="p-2 sm:p-3 rounded-full shadow-xl hover:scale-110 transition-smooth bg-white hover:bg-gray-50 border border-gray-200">
+            <img src="/image/whatsapp-icon.png" alt="WhatsApp" class="w-5 h-5 sm:w-6 sm:h-6 object-contain">
+        </a>
+        <a href="https://instagram.com/valdiancake_smg" target="_blank" title="Follow Instagram"
+            class="p-2 sm:p-3 rounded-full shadow-xl hover:scale-110 transition-smooth bg-white hover:bg-gray-50 border border-gray-200">
+            <img src="/image/instagram-icon.png" alt="Instagram" class="w-5 h-5 sm:w-6 sm:h-6 object-contain">
+        </a>
+    </div>
+</div>
 
 
     <!-- FOOTER -->
-    <footer class="bg-gray-900 text-gray-300 py-8 sm:py-12 mt-16 sm:mt-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mb-8">
-                <div>
-                    <h4 class="text-white font-semibold mb-4">Valdian Cake</h4>
-                    <p class="text-sm text-gray-400">Kue premium terbaik untuk setiap momen istimewa Anda.</p>
-                </div>
-                <div>
-                    <h4 class="text-white font-semibold mb-4">Navigasi</h4>
-                    <ul class="text-sm space-y-2 text-gray-400">
-                        <li><a href="{{ route('home') }}" class="hover:text-white transition">Home</a></li>
-                        <li><a href="{{ route('catalog') }}" class="hover:text-white transition">Katalog</a></li>
-                        <li><a href="/about" class="hover:text-white transition">About US</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-white font-semibold mb-4">Kontak</h4>
-                    <p class="text-sm text-gray-400">📍 Semarang</p>
-                </div>
+<footer class="w-full py-8 sm:py-12 lg:py-16 px-4 sm:px-6 mt-12 sm:mt-16 gradient-accent text-white">
+    <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-6 sm:mb-8">
+            <div class="flex flex-col gap-3 sm:gap-4">
+                <h3 class="font-bold text-base sm:text-lg">Navigasi</h3>
+                <a href="/about"
+                    class="hover:text-white/80 transition-smooth font-medium text-sm sm:text-base">Tentang Kami</a>
+                <a href="{{ route('home') }}#testimonial" class="hover:text-white/80 transition-smooth ...">Testimoni</a>
+                <a href="{{ route('catalog') }}"
+                    class="hover:text-white/80 transition-smooth font-medium text-sm sm:text-base">Katalog Produk</a>
             </div>
-            <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-400">
-                <p>&copy; 2024 Valdian Cake. Semua hak cipta dilindungi.</p>
+
+            <div class="flex flex-col gap-3 sm:gap-4">
+                <h3 class="font-bold text-base sm:text-lg">Hubungi Kami</h3>
+                <a href="https://wa.me/6285798209687" target="_blank"
+                    class="hover:text-white/80 transition-smooth font-medium text-sm sm:text-base">WhatsApp</a>
+                <a href="https://instagram.com/valdiancake_smg" target="_blank"
+                    class="hover:text-white/80 transition-smooth font-medium text-sm sm:text-base">Instagram</a>
+            </div>
+
+            <div class="flex flex-col gap-3 sm:gap-4">
+                <h3 class="font-bold text-base sm:text-lg">Lokasi</h3>
+                <a href="https://maps.google.com/?q=Valdian+Cake+Semarang" target="_blank"
+                    class="hover:text-white/80 transition-smooth font-medium text-sm sm:text-base">Semarang,
+                    Indonesia</a>
             </div>
         </div>
-    </footer>
+
+        <div class="border-t border-white/20 pt-6 sm:pt-8 text-center">
+            <p class="text-white/80 text-xs sm:text-sm">
+                © {{ date('Y') }} <span class="font-bold">Valdian Cake</span>. All rights reserved.
+            </p>
+        </div>
+    </div>
+</footer>
+
 
     <!-- AOS JS -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
     <script>
-        AOS.init();
+    AOS.init();
 
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileMenu = document.getElementById('mobileMenu');
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
 
-        mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close menu when link is clicked
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
         });
+    });
 
-        // Close menu when link is clicked
-        const mobileLinks = mobileMenu.querySelectorAll('a');
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-    </script>
+    // Floating contact toggle
+    const toggleButton = document.getElementById('contactToggle');
+    const contactMenu = document.getElementById('contactMenu');
+    toggleButton?.addEventListener('click', () => contactMenu.classList.toggle('hidden'));
+</script>
+
 
 </body>
 

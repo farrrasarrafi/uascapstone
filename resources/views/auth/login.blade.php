@@ -106,7 +106,7 @@
             <!-- Footer Info -->
             <div class="mt-8 pt-6 border-t border-gray-200 text-center">
                 <p class="text-xs text-gray-500">
-                    Akses pelanggan ke platform Valdian Cake
+                    Akses ADMIN ke platform Valdian Cake
                 </p>
             </div>
         </div>
